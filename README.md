@@ -26,3 +26,45 @@ git clone https://github.com/febryo-sc/double-dev-team-skill ~/.claude/skills/do
 ```
 
 Then run `/double-dev-team` from Claude Code inside Herdr.
+
+## Usage
+
+Start Claude Code in a Herdr pane, in your project folder, and give the team a task:
+
+```text
+/double-dev-team add CSV export to the orders page: a button that downloads the current filtered list
+```
+
+You can also just ask in plain words, for example "use the double dev team to build ...".
+
+### What happens
+
+1. **Spawn.** Your session becomes the Orchestrator. It opens a new Herdr tab with six Claude agents in a 3x2 grid:
+
+   ```text
+   ┌──────────────┬──────────────────────┬──────────────────────┐
+   │ Sr PM        │ Team A - Sr Engineer │ Team B - Sr Engineer │
+   ├──────────────┼──────────────────────┼──────────────────────┤
+   │ Principal    │ Team A - Sr QA       │ Team B - Sr QA       │
+   └──────────────┴──────────────────────┴──────────────────────┘
+   ```
+
+2. **Plan.** The Sr PM writes the backlog and acceptance criteria. The Principal Engineer writes the design and splits the files between Team A and Team B so they never edit the same file.
+3. **You decide.** The Orchestrator brings you the open questions with a recommendation. No code is written until you approve the plan, unless you already told it to build.
+4. **Build.** One engineer lands the shared types and schema first. Then both teams build in parallel, and each QA tests and reviews its engineer's work.
+5. **Verify and report.** The Orchestrator runs typecheck, lint and tests itself, then tells you what was built, what was checked and what was not.
+
+### Example: CSV export
+
+For the task above, a typical split is:
+
+- **First**: the Team A engineer lands the shared request and response types alone, so neither team guesses the contract.
+- **Team A**: the backend endpoint that streams the filtered orders as CSV, with tests.
+- **Team B**: the export button on the orders page, which calls the endpoint with the current filters, with a browser check.
+- **Principal Engineer**: the docs and changelog entry, written from the finished code.
+
+### Good to know
+
+- Watch the team tab to follow progress. Talk only to the Orchestrator; it relays to the agents.
+- The agents never commit or push. The Orchestrator commits only when you ask.
+- When the work is done, the agents stay idle in their tab. Ask the Orchestrator to close the team when you no longer need it.
