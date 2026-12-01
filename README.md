@@ -13,6 +13,14 @@ A Claude Code skill that spawns a six-agent dev team in Herdr (Sr PM, Principal 
 
 ## Install
 
+With the [skills CLI](https://www.npmjs.com/package/skills):
+
+```sh
+npx skills add febryo-sc/double-dev-team -g -a claude-code
+```
+
+Or manually:
+
 ```sh
 git clone https://github.com/febryo-sc/double-dev-team ~/.claude/skills/double-dev-team
 ```
