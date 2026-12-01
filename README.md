@@ -8,8 +8,8 @@ A Claude Code skill that spawns a six-agent dev team in Herdr (Sr PM, Principal 
 > This skill only works inside **Herdr**, the terminal multiplexer for coding agents. Without it the skill stops immediately.
 
 - **Herdr** installed ([herdr.dev](https://herdr.dev)), with Claude Code running inside a Herdr session (`HERDR_ENV=1`)
-- The **`herdr` skill** installed in Claude Code (this skill loads it for every Herdr command)
-- **Claude Code**
+- **Claude Code**, with a default permission mode that lets agents work without asking, such as `auto`. The six agents start in your default mode; in an ask-first mode each one stops at its first edit or command, and you approve prompts in six panes.
+- Access to `claude-opus-5-5[1m]` (Opus 5.5 with the 1M-token context window): the four engineers and QAs run on it, the PM and Principal on your default model. Six agents run at once, so expect heavy usage. Name other models in your request to change this.
 
 ## Install
 
@@ -49,8 +49,8 @@ You can also just ask in plain words, for example "use the double dev team to bu
    └──────────────┴──────────────────────┴──────────────────────┘
    ```
 
-2. **Plan.** The Sr PM writes the backlog and acceptance criteria. The Principal Engineer writes the design and splits the files between Team A and Team B so they never edit the same file.
-3. **You decide.** The Orchestrator brings you the open questions with a recommendation. No code is written until you approve the plan, unless you already told it to build.
+2. **Plan.** The Sr PM writes the backlog and acceptance criteria. The Principal Engineer writes the design and splits the files so no two agents edit the same file.
+3. **You decide.** The Orchestrator brings you the open questions with a recommendation. No code is written until you approve the plan, unless you told it to skip plan approval.
 4. **Build.** One engineer lands the shared types and schema first. Then both teams build in parallel, and each QA tests and reviews its engineer's work.
 5. **Verify and report.** The Orchestrator runs typecheck, lint and tests itself, then tells you what was built, what was checked and what was not.
 
