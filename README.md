@@ -27,6 +27,22 @@ git clone https://github.com/febryo-sc/double-dev-team-skill ~/.claude/skills/do
 
 Then run `/double-dev-team` from Claude Code inside Herdr.
 
+## Update
+
+If you installed with the skills CLI:
+
+```sh
+npx skills update double-dev-team -g
+```
+
+If you cloned manually:
+
+```sh
+git -C ~/.claude/skills/double-dev-team pull
+```
+
+Then start a new Claude Code session so it loads the new version.
+
 ## Usage
 
 Start Claude Code in a Herdr pane, in your project folder, and give the team a task:
