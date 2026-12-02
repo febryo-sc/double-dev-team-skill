@@ -27,6 +27,17 @@ git clone https://github.com/febryo-sc/double-dev-team-skill ~/.claude/skills/do
 
 Then run `/double-dev-team` from Claude Code inside Herdr.
 
+### As a plugin (needed for `/double-dev-team:qa`)
+
+The QA-only command lives in a plugin, because only plugins get the `name:command` form:
+
+```sh
+claude plugin marketplace add febryo-sc/double-dev-team-skill
+claude plugin install double-dev-team@double-dev-team
+```
+
+The plugin carries both commands: `/double-dev-team:double-dev-team` (the full team) and `/double-dev-team:qa`. Update with `claude plugin update double-dev-team@double-dev-team`.
+
 ## Update
 
 If you installed with the skills CLI:
@@ -78,6 +89,16 @@ For the task above, a typical split is:
 - **Team A**: the backend endpoint that streams the filtered orders as CSV, with tests.
 - **Team B**: the export button on the orders page, which calls the endpoint with the current filters, with a browser check.
 - **Principal Engineer**: the docs and changelog entry, written from the finished code.
+
+### QA only
+
+To test or review work that already exists, without the PM and the engineers:
+
+```text
+/double-dev-team:qa the CSV export on the orders page
+```
+
+The Orchestrator starts one Sr QA agent in a Herdr pane. It reviews the code, runs and adds tests, checks the UI in Chrome when there is one, and reports defects. It writes test files only and fixes nothing; the Orchestrator re-checks the findings before reporting them to you. With no target named, it tests your uncommitted changes, or the last commit when the tree is clean.
 
 ### Good to know
 
