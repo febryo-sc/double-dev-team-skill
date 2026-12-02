@@ -1,0 +1,11 @@
+{
+  "name": "double-dev-team",
+  "owner": { "name": "febryo-sc" },
+  "plugins": [
+    {
+      "name": "double-dev-team",
+      "description": "Spawn a dev team of Claude agents in Herdr with your session as orchestrator. Adds /double-dev-team:qa, a QA-only agent.",
+      "source": "./"
+    }
+  ]
+}
