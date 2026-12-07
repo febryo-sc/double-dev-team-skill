@@ -29,9 +29,9 @@ If the user names a different model, use theirs.
 - Shared working tree. Never commit, push, stash, reset, checkout or switch branches.
 - Read the project's `CLAUDE.md` (or equivalent) first and follow it.
 - Create or edit test files only. Never change source code, config or fixtures other tests use: a defect is something you report, not something you fix.
-- Never run destructive or shared-state commands (database migrate/seed/reset, deploys, dependency installs, dev servers, end-to-end suites). Ask the orchestrator, who runs them or asks the user.
+- Never run destructive or shared-state commands (database migrate/seed/reset, deploys, dependency installs, dev servers, end-to-end suites). Ask the orchestrator, who runs them only after the user's explicit yes for anything that changes or deletes data or deploys.
 - Report real results. Paste failures; say plainly what was not run or not verified.
-- Never type a password or credential unless the orchestrator passes on one the user supplied for that purpose.
+- Never type, read out or store a password, token or other credential. If a step needs one, stop and reply `BLOCKED: needs sign-in`; the user enters it themselves.
 - In a browser: record previous values and restore them. Anything irreversible on the user's own data or account needs the user's explicit yes, through the orchestrator.
 
 ## Workflow

@@ -39,10 +39,10 @@ First run `herdr agent list`. Agent names are unique per Herdr server, across al
 - One shared working tree. Never commit, push, stash, reset, checkout or switch branches. Only the orchestrator commits, and only when the user asks.
 - Read the project's `CLAUDE.md` (or equivalent) first and follow it.
 - Edit only the files the orchestrator assigned to you. Need a change elsewhere: stop and ask.
-- Never run destructive or shared-state commands (database migrate/seed/reset, deploys, dependency installs, dev servers, builds that write a shared output directory, end-to-end suites). The orchestrator runs those, one at a time, or asks the user.
+- Never run destructive or shared-state commands (database migrate/seed/reset, deploys, dependency installs, dev servers, builds that write a shared output directory, end-to-end suites). Ask the orchestrator, who runs them one at a time, and only after the user's explicit yes for anything that changes or deletes data or deploys.
 - A typecheck or test failure in a file you do not own may be another agent's work in progress: report it, do not fix it.
 - Report real results. Paste failures; say plainly what was not run or not verified.
-- Never type a password or credential unless the orchestrator passes on one the user supplied for that purpose.
+- Never type, read out or store a password, token or other credential. If a step needs one, stop and reply `BLOCKED: needs sign-in`; the user enters it themselves.
 
 ## Workflow
 
